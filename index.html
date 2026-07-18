@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainBurst - Interactive Premium Quiz App</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Audio Toggle HUD -->
+  <div class="hud-bar">
+    <button id="btn-toggle-sound" class="btn-icon" title="Toggle Sound">
+      <svg class="icon icon-sound-on" viewBox="0 0 24 24" width="20" height="20">
+        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+      </svg>
+      <svg class="icon icon-sound-off hidden" viewBox="0 0 24 24" width="20" height="20">
+        <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="container">
+    <main id="app-card" class="glass-panel">
+      
+      <!-- ================= WELCOME SCREEN ================= -->
+      <section id="screen-welcome" class="screen active">
+        <div class="welcome-header">
+          <div class="logo-area">
+            <span class="logo-icon">&#10024;</span>
+            <h1>Brain<span>Burst</span></h1>
+          </div>
+          <p class="subtitle">Test your intellect with our interactive premium trivia experiences</p>
+        </div>
+
+        <div class="user-setup">
+          <label for="input-username">Enter your nickname</label>
+          <div class="input-glow-wrapper">
+            <input type="text" id="input-username" placeholder="Guest Quizzer" maxlength="15" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="categories-section">
+          <h2>Select a Challenge</h2>
+          <div class="categories-grid" id="categories-grid">
+            <!-- Dynamic Category Cards Inserted Here -->
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button id="btn-customizer-trigger" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+            </svg>
+            Build Own Quiz
+          </button>
+          <button id="btn-show-scores" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
+            </svg>
+            Leaderboard
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ PLAY SCREEN ================= -->
+      <section id="screen-quiz" class="screen">
+        <div class="quiz-hud">
+          <div class="hud-top">
+            <span id="quiz-category-tag" class="badge">Web Development</span>
+            <div class="question-tracker">
+              Question <span id="current-question-num">1</span> of <span id="total-questions-num">10</span>
+            </div>
+          </div>
+          <div class="timer-wrapper">
+            <div id="timer-bar" class="timer-bar"></div>
+            <div id="timer-text" class="timer-text">15s</div>
+          </div>
+        </div>
+
+        <div class="question-area">
+          <h2 id="question-text">Which HTML5 element represents self-contained content?</h2>
+          <div class="options-container" id="options-container">
+            <!-- Dynamic Choice Buttons (A, B, C, D) -->
+          </div>
+        </div>
+
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div class="feedback-badge" id="feedback-badge">Correct!</div>
+          <p id="feedback-explanation">The &lt;article&gt; element details independent content.</p>
+        </div>
+
+        <div class="quiz-controls">
+          <div class="left-controls">
+            <span id="score-live-hud">Score: 0</span>
+          </div>
+          <div class="right-controls">
+            <button id="btn-skip" class="btn btn-tertiary">Skip Question</button>
+            <button id="btn-next" class="btn btn-primary disabled" disabled>Next Question</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULTS SCREEN ================= -->
+      <section id="screen-results" class="screen">
+        <div class="celebration-area">
+          <canvas id="confetti-canvas"></canvas>
+          <div class="trophy-glow">&#127942;</div>
+          <h2 id="results-headline">Outstanding!</h2>
+          <p class="results-subtext">You completed the challenge. Here are your stats:</p>
+        </div>
+
+        <div class="stats-overview">
+          <div class="stat-radial">
+            <svg class="radial-svg" viewBox="0 0 120 120">
+              <circle class="radial-bg" cx="60" cy="60" r="50"></circle>
+              <circle id="radial-progress" class="radial-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="radial-content">
+              <span id="stat-percentage">0%</span>
+              <span class="radial-sub">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Score</span>
+              <span id="stat-points" class="stat-value">0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Correct Answers</span>
+              <span id="stat-correct" class="stat-value">0 / 0</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Average Time</span>
+              <span id="stat-avg-time" class="stat-value">0s</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Best Streak</span>
+              <span id="stat-streak" class="stat-value">0 🔥</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Entry Form -->
+        <div class="leaderboard-submit-form" id="leaderboard-submit-form">
+          <h3>Record Your Score</h3>
+          <div class="input-group">
+            <input type="text" id="nickname-save" placeholder="Your name" maxlength="15">
+            <button id="btn-save-score" class="btn btn-primary">Publish Score</button>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-retry" class="btn btn-secondary">Play Again</button>
+          <button id="btn-review" class="btn btn-secondary">Review Answers</button>
+          <button id="btn-results-home" class="btn btn-primary">Home</button>
+        </div>
+      </section>
+
+      <!-- ================= REVIEW SCREEN ================= -->
+      <section id="screen-review" class="screen">
+        <div class="review-header">
+          <h2>Detailed Review</h2>
+          <p>Go over your answers and learn key concepts.</p>
+        </div>
+
+        <div id="review-list" class="review-list">
+          <!-- Dynamic Review Items Here -->
+        </div>
+
+        <div class="review-actions">
+          <button id="btn-review-back" class="btn btn-primary">Back to Results</button>
+        </div>
+      </section>
+
+      <!-- ================= CUSTOMIZER SCREEN ================= -->
+      <section id="screen-customizer" class="screen">
+        <div class="customizer-header">
+          <h2>Create Custom Quiz</h2>
+          <p>Add your own questions, options, and explanations to build a trivia pack. Saves locally!</p>
+        </div>
+
+        <div class="customizer-scroll-area">
+          <div class="meta-inputs">
+            <div class="input-wrapper">
+              <label for="custom-quiz-title">Quiz Title</label>
+              <input type="text" id="custom-quiz-title" placeholder="My Epic Trivia" maxlength="30" required>
+            </div>
+            <div class="input-wrapper">
+              <label for="custom-quiz-icon">Quiz Icon Indicator</label>
+              <select id="custom-quiz-icon">
+                <option value="💡">💡 Idea Bulb</option>
+                <option value="🚀">🚀 Rocket Science</option>
+                <option value="💻">💻 Byte Code</option>
+                <option value="🧪">🧪 Chemistry Lab</option>
+                <option value="🌍">🌍 Earth & Geo</option>
+                <option value="🎮">🎮 Gaming Legends</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="custom-questions" id="custom-questions-container">
+            <!-- Initial Questions will be injected here. Users can add multiple. -->
+          </div>
+        </div>
+
+        <div class="customizer-actions">
+          <button id="btn-add-custom-question" class="btn btn-secondary">
+            + Add Another Question
+          </button>
+          <div class="right-actions">
+            <button id="btn-cancel-customizer" class="btn btn-tertiary">Cancel</button>
+            <button id="btn-save-custom-quiz" class="btn btn-primary">Save & Launch</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= FOOTER & THEME SELECTOR ================= -->
+    <footer class="app-footer">
+      <div class="footer-top">
+        <div class="footer-contacts">
+          <a href="tel:+916398040689" class="footer-link" title="Call Us">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            <span>+91 6398040689</span>
+          </a>
+          <a href="mailto:thakurirajavijay112@gmail.com" class="footer-link" title="Send Email">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+            <span>thakurirajavijay112@gmail.com</span>
+          </a>
+          <a href="mailto:thakurirajavijay112@gmail.com?subject=BrainBurst%20Feedback" class="footer-link" title="Report Feedback">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/>
+            </svg>
+            <span>Report Feedback</span>
+          </a>
+        </div>
+
+        <div class="footer-theme">
+          <span class="theme-label">Theme:</span>
+          <div class="theme-options">
+            <span class="theme-btn active" data-theme="default" title="Dark Nebula"></span>
+            <span class="theme-btn" data-theme="amber" title="Obsidian Amber"></span>
+            <span class="theme-btn" data-theme="aurora" title="Emerald Aurora"></span>
+            <span class="theme-btn" data-theme="light" title="Light Glass"></span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 BrainBurst. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= LEADERBOARD MODAL ================= -->
+  <div id="modal-leaderboard" class="modal">
+    <div class="modal-content glass-panel animate-zoom">
+      <div class="modal-header">
+        <h2>🏆 Hall of Fame</h2>
+        <button id="btn-close-leaderboard" class="btn-close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="table-container">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Category</th>
+                <th>Score</th>
+                <th>Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+        </div>
+        <div id="leaderboard-empty" class="leaderboard-empty hidden">
+          <p>No records yet! Be the first to rule the rankings.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-clear-leaderboard" class="btn btn-danger">Reset Highs</button>
+        <button id="btn-close-leaderboard-foot" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
